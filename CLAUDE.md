@@ -22,7 +22,7 @@ Verification of behaviour is in game only: enable the mod, start a skirmish with
 
 ## Code
 
-- Shipped code runs in Chromium 40, so it is ES5: `var` only, no arrow functions, template literals, or `class`. [eslint.config.mjs](eslint.config.mjs) is the authoritative answer to "may I use X?": `es-x/restrict-to-es5` bans everything after ES5, and the block after it re-enables only what Chromium 40 shipped, each entry annotated with its Chrome version.
+- Shipped code must still parse on Chromium 40. CEF (Chromium 150) has been the default UI backend since build 124720, but Coherent UI (Chromium 40) is still selectable by a launch option. So the code is ES5: `var` only, no arrow functions, template literals, or `class`. [eslint.config.mjs](eslint.config.mjs) is the authoritative answer to "may I use X?": `es-x/restrict-to-es5` bans everything after ES5, and the block after it re-enables only what Chromium 40 shipped, each entry annotated with its Chrome version.
 - `.prettierrc` pins `trailingComma: "es5"`. Prettier's default emits trailing commas in call arguments, which Chromium 40 cannot parse.
 - The script rewrites the stock `text: name` bindings in place, and logs a warning for each selector that has none to rewrite. A warning means a game update changed the stock markup.
 
@@ -46,7 +46,7 @@ The two branches carry different mod identities, and both are deliberate:
 GitHub releases on this repo are immutable: a release published on the wrong tag cannot be moved.
 
 1. On `develop`, rename the CHANGELOG's `## Unreleased` heading to `## vX.Y.Z - YYYY-MM-DD`, and set `version`, `build` (the PA build it was tested against), and `date` in `modinfo.json`. Commit as `Prep for release`.
-2. Merge `develop` into `main`. The merge conflicts in `modinfo.json` when `develop` changed a line next to the identity lines (v1.1.0's description change did). Resolve it to `develop`'s file with `main`'s three identity lines.
+2. Merge `develop` into `main`. A checkout in `client_mods/` is the folder PA loads the DEV mod from, so merge in a separate worktree, or switch the checkout back to `develop` afterwards. The merge conflicts in `modinfo.json` when `develop` changed a line next to the identity lines (v1.1.0's description change did). Resolve it to `develop`'s file with `main`'s three identity lines.
 3. Check that `git diff develop main` shows exactly three changed lines, all in `modinfo.json`: `identifier`, `display_name`, and `icon`.
 4. Push `develop` and `main`.
 5. Tag `main`'s merge commit: `git tag vX.Y.Z <merge SHA>`, then push the tag. Never tag the prep commit: it carries the `-dev-local` identity. v1.0.3 was tagged that way by mistake.
