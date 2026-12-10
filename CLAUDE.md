@@ -22,7 +22,7 @@ Verification of behaviour is in game only: enable the mod, start a skirmish with
 
 ## Code
 
-- Shipped code must still parse on Chromium 40. CEF (Chromium 150) has been the default UI backend since build 124720, but Coherent UI (Chromium 40) is still selectable by a launch option. So the code is ES5: `var` only, no arrow functions, template literals, or `class`. [eslint.config.mjs](eslint.config.mjs) is the authoritative answer to "may I use X?": `es-x/restrict-to-es5` bans everything after ES5, and the block after it re-enables only what Chromium 40 shipped, each entry annotated with its Chrome version.
+- Shipped code must still parse on Chromium 40. CEF (Chromium 150) has been the default UI backend since build 124720, but Coherent UI (Chromium 40) is still selectable by a launch option. So the code is ES5 plus the Chromium 40 features that `eslint.config.mjs` allows, such as `for...of` and `Promise`: `var` only, no arrow functions, template literals, or `class`. [eslint.config.mjs](eslint.config.mjs) is the authoritative answer to "may I use X?": `es-x/restrict-to-es5` bans everything after ES5, and the block after it re-enables only what Chromium 40 shipped, each entry annotated with its Chrome version.
 - `.prettierrc` pins `trailingComma: "es5"`. Prettier's default emits trailing commas in call arguments, which Chromium 40 cannot parse.
 - The script rewrites the stock `text: name` bindings in place, and logs a warning for each selector that has none to rewrite. A warning means a game update changed the stock markup.
 
@@ -38,7 +38,7 @@ The two branches carry different mod identities, and both are deliberate:
 ## Conventions
 
 - `develop` is the default and working branch. `main` carries releases, tagged `vX.Y.Z`.
-- `CHANGELOG.md` takes user-facing changes only, under `## Unreleased`.
+- `CHANGELOG.md` takes user-facing changes only, under `## Unreleased`. After a release that heading is gone: add it back above the newest version's heading.
 - `.gitattributes` `export-ignore` keeps tooling out of the distributed ZIP. It already covers `CLAUDE.md`, `.claude/`, `package.json`, and `eslint.config.mjs`. Add any new tooling-only file to that list.
 
 ## Releasing
