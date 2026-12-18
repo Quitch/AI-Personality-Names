@@ -12,13 +12,17 @@ The checkout lives in the PA user data directory (`client_mods/AI-Personality-Na
 
 ```sh
 npm ci                  # install pinned tooling (once, or after deps change)
-npx eslint .            # lint
-npx prettier --check .  # format check
+npm run verify          # lint, format check, and tests with an 80% line floor
+npm test                # tests only
 ```
 
-`package.json` defines no scripts, so there is no `npm run verify`. There is no CI workflow and no test suite. GitHub runs CodeQL (default setup), and SonarCloud analyses the project as `Quitch_AI-Personality-Names` (org `quitch`).
+`.github/workflows/ci.yml` runs `npm run verify` on every push and pull request. GitHub also runs CodeQL (default setup), and SonarCloud analyses the project as `Quitch_AI-Personality-Names` (org `quitch`) with automatic analysis, so it shows no coverage.
 
-Verification of behaviour is in game only: enable the mod, start a skirmish with AI players, and check the player list, the spectator panel, and the player icon tooltips.
+## Testing
+
+[scripts/lib/scene-loader.js](scripts/lib/scene-loader.js) runs `names.js` unchanged as the `live_game_players` scene does: each test gets its own global scope, so the load guard behaves as in game, with lodash 3.9.3 (the version PA ships) and fake `model`, `$`, and `loc`. Objects the script builds belong to that scope's realm: pass them through `plain()` before `assert.deepEqual`. `test/names.test.js` holds a copy of the stock `data-bind` values from `live_game_players.html`, so the tests cannot see a game update that changes that markup. In game, `names.js` logs a warning for it (see Code).
+
+Check in game as well when a change touches the markup or the tooltip: enable the mod, start a skirmish with AI players, and check the player list, the spectator panel, and the player icon tooltips.
 
 ## Code
 

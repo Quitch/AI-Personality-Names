@@ -1,12 +1,21 @@
 {
   "name": "ai-personality-names",
   "private": true,
+  "scripts": {
+    "lint:js": "eslint .",
+    "format:check": "prettier --check .",
+    "format:write": "prettier --write .",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"ui/**/*.js\" --test-coverage-lines=80",
+    "verify": "npm run lint:js && npm run format:check && npm run test:coverage"
+  },
   "dependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-es-x": "^10.0.0",
     "globals": "^17.8.0",
+    "lodash": "3.9.3",
     "prettier": "^3.9.6"
   }
 }

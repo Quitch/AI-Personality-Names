@@ -145,6 +145,17 @@ export default defineConfig([
       "es-x/no-string-prototype-endswith": "error",
     },
   },
+  {
+    // Node-side tests and their harness, not shipped, so not bound by Chrome 40.
+    files: ["scripts/**/*.js", "test/**/*.js"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
   // Prettier config last to disable conflicting rules
   prettier,
 ]);
