@@ -26,8 +26,8 @@ Check in game as well when a change touches the markup or the tooltip: enable th
 
 ## Code
 
-- Shipped code must still parse on Chromium 40. CEF (Chromium 150) has been the default UI backend since build 124720, but Coherent UI (Chromium 40) is still selectable by a launch option. So the code is ES5 plus the Chromium 40 features that `eslint.config.mjs` allows, such as `for...of` and `Promise`: `var` only, no arrow functions, template literals, or `class`. [eslint.config.mjs](eslint.config.mjs) is the authoritative answer to "may I use X?": `es-x/restrict-to-es5` bans everything after ES5, and the block after it re-enables only what Chromium 40 shipped, each entry annotated with its Chrome version.
-- `.prettierrc` pins `trailingComma: "es5"`. Prettier's default emits trailing commas in call arguments, which Chromium 40 cannot parse.
+- PA renders its UI with CEF (Chromium 150), so shipped code may use ES2026, the newest edition Chromium 150 runs in full, and nothing later. Every script in a scene shares one global scope, so a top-level `let`, `const` or `class` is banned: a name another script also declares is a SyntaxError, and the script that declares it second never runs. [eslint.config.mjs](eslint.config.mjs) is the authoritative answer to "may I use X?": its es-x rules ban everything after ES2026, and a function declared inside a block, which behaves differently in the sloppy mode that scene scripts run in.
+- `.prettierrc` pins `trailingComma: "es5"`, which keeps trailing commas out of call arguments. PA's old Chromium 40 UI could not parse them. Chromium 150 can, but changing the setting would reformat every file.
 - The script rewrites the stock `text: name` bindings in place, and logs a warning for each selector that has none to rewrite. A warning means a game update changed the stock markup.
 
 ## Identity
