@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Requires Mod Changelogs, which Community Mods installs with this mod
+
 ## v1.1.0 - 2026-11-28
 
 - Show each AI's name with its personality

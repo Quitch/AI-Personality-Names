@@ -30,5 +30,6 @@
       "coui://ui/mods/com.quitch.ai-personality-names/names.css"
     ]
   },
-  "github": "https://github.com/Quitch/AI-Personality-Names/"
+  "github": "https://github.com/Quitch/AI-Personality-Names/",
+  "dependencies": ["com.pa.quitch.mod-changelogs"]
 }
